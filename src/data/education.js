@@ -3,7 +3,7 @@ export const education = [
   {
     degree: 'Bachelor of Computer Applications (BCA)',
     institute: 'New Delhi, India',
-    period: 'In progress · Graduating 2026',
+    period: 'Exams completed · Result awaited',
     achievements: ['Focused on web development, programming fundamentals, and software engineering.'],
   },
   {

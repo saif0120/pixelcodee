@@ -8,3 +8,4 @@
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) { .scroll-progress { display: none; } }
+

@@ -1,88 +1,121 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useEffect, useRef, useState } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { m, AnimatePresence } from 'framer-motion';
+import { FiMenu, FiX, FiMail } from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa6';
 import ThemeToggle from './ThemeToggle';
-import Button from './Button';
+import Logo from './Logo';
+import { site, whatsappLink } from '../data/site';
 import './Navbar.css';
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/for-clients', label: 'Services' },
   { to: '/projects', label: 'Projects' },
+  { to: '/for-clients', label: 'Services', also: '/services' },
+  { to: '/about', label: 'About' },
   { to: '/for-recruiters', label: 'For Recruiters' },
   { to: '/resources', label: 'Resources' },
 ];
 
+const WIDE = '(min-width: 961px)';
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  const burgerRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [pathname]);
+
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => (document.body.style.overflow = '');
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      burgerRef.current?.focus();
+    };
+    const wide = window.matchMedia(WIDE);
+    const onWide = () => wide.matches && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
+      document.body.style.overflow = '';
+      window.__lenis?.start();
+    };
   }, [open]);
 
+  const className = (also) => ({ isActive }) =>
+    `nav__link ${isActive || (also && pathname === also) ? 'is-active' : ''}`;
+
   return (
-    <motion.header
-      className={`nav ${scrolled ? 'nav--scrolled' : ''}`}
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-    >
+    <header className={`nav ${scrolled || open ? 'nav--solid' : ''}`}>
       <div className="nav__inner container">
-        <Link to="/" className="nav__brand" data-cursor="hover" onClick={() => setOpen(false)}>
-          <picture>
-            <source srcSet="/logo.webp" type="image/webp" />
-            <img src="/logo.png" alt="PixelCodee — Saif Ali" className="nav__logo-img" width="120" height="46" />
-          </picture>
+        <Link to="/" className="nav__brand" aria-label="PixelCodee home">
+          <Logo />
         </Link>
 
         <nav className="nav__links" aria-label="Primary">
           {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === '/'}
-              className={({ isActive }) => `nav__link ${isActive ? 'is-active' : ''}`}
-              data-cursor="hover"
-            >
-              {l.label}
-            </NavLink>
+            <NavLink key={l.to} to={l.to} className={className(l.also)}>{l.label}</NavLink>
           ))}
         </nav>
 
         <div className="nav__actions">
           <ThemeToggle />
-          <div className="nav__cta">
-            <Button to="/contact" variant="primary">Get a Free Quote</Button>
-          </div>
-          <button className="nav__burger" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open} data-cursor="hover">
-            {open ? <FiX /> : <FiMenu />}
+          <Link to="/contact" className="btn btn--primary btn--sm nav__cta">Get a quote</Link>
+          <button
+            ref={burgerRef}
+            type="button"
+            className="nav__burger"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       <AnimatePresence>
         {open && (
-          <motion.nav className="nav__mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3 }} aria-label="Mobile">
-            {[...links, { to: '/contact', label: 'Get a Free Quote' }].map((l, i) => (
-              <motion.div key={l.to} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
-                <NavLink to={l.to} end={l.to === '/'} className={({ isActive }) => `nav__mobile-link ${isActive ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
-                  {l.label}
-                </NavLink>
-              </motion.div>
-            ))}
-          </motion.nav>
+          <m.div
+            id="mobile-menu"
+            className="nav__panel"
+            data-lenis-prevent
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          >
+            <nav className="container" aria-label="Mobile">
+              <NavLink to="/" end className={className()}>Home</NavLink>
+              {links.map((l) => (
+                <NavLink key={l.to} to={l.to} className={className(l.also)}>{l.label}</NavLink>
+              ))}
+              <div className="nav__panel-actions">
+                <Link to="/contact" className="btn btn--primary">Get a quote</Link>
+                <a className="btn btn--secondary" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                  <FaWhatsapp aria-hidden="true" /> WhatsApp
+                </a>
+                <a className="btn btn--secondary" href={`mailto:${site.email}`}>
+                  <FiMail aria-hidden="true" /> Email
+                </a>
+              </div>
+            </nav>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

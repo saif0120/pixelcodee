@@ -3,14 +3,29 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 12px;
-  font-size: 1.15rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  overflow: hidden;
-  transition: border-color 0.25s var(--ease);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: 1.1rem;
+  transition:
+    border-color 160ms ease,
+    transform 140ms var(--ease);
 }
+
 .theme-toggle:hover {
-  border-color: var(--accent-1);
+  border-color: var(--text);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.theme-toggle > span {
+  animation: theme-in 240ms var(--ease);
+}
+
+@keyframes theme-in {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.8);
+  }
 }

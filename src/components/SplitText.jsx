@@ -8,7 +8,7 @@ export default function SplitText({ text, className, as = 'h2', delay = 0, stagg
     <Tag className={className} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }}
       variants={{ hidden: {}, show: { transition: { delayChildren: delay, staggerChildren: stagger } } }} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top' }}>
+        <span key={i} style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', paddingBottom: '0.12em', marginBottom: '-0.12em' }}>
           <motion.span style={{ display: 'inline-block', willChange: 'transform' }}
             variants={{ hidden: { y: '110%', opacity: 0 }, show: { y: '0%', opacity: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }}>
             {w}{i < words.length - 1 ? '\u00A0' : ''}

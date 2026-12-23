@@ -1,133 +1,146 @@
 .nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto 0;
   z-index: 100;
-  height: var(--nav-h);
-  display: flex;
-  align-items: center;
-  transition: background 0.35s var(--ease), border-color 0.35s var(--ease),
-    backdrop-filter 0.35s var(--ease);
   border-bottom: 1px solid transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
 }
-.nav--scrolled {
-  background: var(--glass);
-  backdrop-filter: blur(16px) saturate(160%);
-  border-bottom-color: var(--border);
+
+.nav--solid {
+  background: var(--bg);
+  border-bottom-color: var(--line);
 }
+
 .nav__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  width: 100%;
+  height: var(--nav-h);
 }
+
 .nav__brand {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
-  gap: 0.65rem;
-  font-family: var(--font-display);
-  overflow: visible;
-  flex-shrink: 0;
-  font-weight: 700;
 }
-.nav__mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  color: #fff;
-  background: var(--gradient);
-}
-.nav__name {
-  font-size: 1.02rem;
-  letter-spacing: -0.02em;
-}
+
 .nav__links {
   display: flex;
-  gap: 0.35rem;
-  padding: 0.3rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(10px);
+  gap: 1.75rem;
 }
+
 .nav__link {
   position: relative;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 0.94rem;
   font-weight: 500;
   color: var(--text-soft);
-  transition: color 0.25s var(--ease), background 0.25s var(--ease);
+  transition: color 160ms ease;
 }
-.nav__link:hover {
-  color: var(--text);
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 2px;
+  background: var(--pixel-ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease);
 }
+
+.nav__link:hover,
 .nav__link.is-active {
   color: var(--text);
-  background: var(--surface-strong);
 }
+
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
 .nav__actions {
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
+
 .nav__burger {
   display: none;
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 12px;
-  font-size: 1.3rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: 1.25rem;
 }
-.nav__mobile {
+
+.nav__panel {
   position: absolute;
   top: var(--nav-h);
   left: 0;
   right: 0;
+  height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.nav__panel nav {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 1rem var(--space-md) 1.6rem;
-  background: var(--glass);
-  backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid var(--border);
+  padding-block: 0.5rem 2rem;
 }
-.nav__mobile-link {
-  display: block;
-  padding: 0.8rem 0.5rem;
+
+.nav__panel .nav__link {
+  min-height: 56px;
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  color: var(--text-soft);
-  border-bottom: 1px solid var(--border);
-}
-.nav__mobile-link.is-active {
-  color: var(--text);
+  font-size: 1.45rem;
+  border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 940px) {
-  .nav__links { display: none; }
-  .nav__cta { display: none; }
-  .nav__burger { display: grid; }
-}
-@media (min-width: 941px) {
-  .nav__mobile { display: none; }
+.nav__panel .nav__link::after {
+  display: none;
 }
 
-/* Logo image */
-.nav__logo-img {
-  height: 46px;
-  width: auto;
-  object-fit: contain;
-  transition: transform 0.3s var(--ease);
+.nav__panel .nav__link.is-active::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-right: 0.75rem;
+  background: var(--pixel-ember);
 }
-.nav__logo-img:hover {
-  transform: scale(1.05);
+
+.nav__panel-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.nav__panel-actions .btn--primary {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 960px) {
+  .nav__links,
+  .nav__cta {
+    display: none;
+  }
+  .nav__burger {
+    display: grid;
+  }
+}
+
+@media (min-width: 961px) {
+  .nav__panel {
+    display: none;
+  }
 }

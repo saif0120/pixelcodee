@@ -1,18 +1,90 @@
-.res__block { padding: var(--space-md) 0; border-top: 1px solid var(--border); }
-.res__block:first-of-type { border-top: none; }
-.res__h { font-family: var(--font-display); font-size: clamp(1.15rem, 2.5vw, 1.5rem); font-weight: 700; margin-bottom: var(--space-sm); }
-.res__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-.res-card { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-decoration: none; color: inherit; transition: transform 0.25s var(--ease), border-color 0.25s var(--ease); }
-.res-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent-1) 40%, transparent); }
-.res-card__icon { font-size: 1.4rem; color: var(--accent-1); }
-.res-card h4 { font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
-.res-card p { font-size: 0.86rem; color: var(--text-soft); line-height: 1.5; flex: 1; }
-.res-card__cta { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--accent-1); margin-top: 0.3rem; }
-.res-card--soon { opacity: 0.75; }
-.res-card__soon { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 15%, transparent); padding: 0.15rem 0.45rem; border-radius: 6px; }
-.roadmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-.roadmap__col { padding: 1.5rem; }
-.roadmap__phase { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-1); margin-bottom: 0.8rem; }
-.roadmap__col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-.roadmap__col li { font-size: 0.88rem; color: var(--text-soft); padding-left: 1rem; position: relative; }
-.roadmap__col li::before { content: '→'; position: absolute; left: 0; color: var(--accent-1); }
+.resources {
+  padding-bottom: var(--section);
+}
+
+.res__list {
+  border-top: 1px solid var(--line-strong);
+}
+
+.res__list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.res__list a {
+  display: grid;
+  grid-template-columns: auto 10rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.35rem 0.25rem;
+  transition:
+    background-color 160ms ease,
+    padding 220ms var(--ease);
+}
+
+.res__list a > svg:first-child {
+  font-size: 1.3rem;
+  color: var(--ember);
+}
+
+.res__list strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.res__list span {
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .res__list a:hover {
+    background: var(--surface);
+    padding-inline: 0.85rem;
+  }
+}
+
+.res__roadmap {
+  padding-top: var(--section);
+}
+
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.roadmap > li {
+  border-top: 2px solid var(--line-strong);
+  padding-top: 1.1rem;
+}
+
+.roadmap h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.roadmap ul {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-soft);
+  font-size: 0.97rem;
+}
+
+@media (max-width: 720px) {
+  .roadmap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .res__list a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+  }
+  .res__list span {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.92rem;
+  }
+  .res__list a > svg:last-child {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}

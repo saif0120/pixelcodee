@@ -1,45 +1,36 @@
-import { motion } from 'framer-motion';
-import { fadeUp, stagger, reveal } from '../animations/variants';
+import Reveal from './Reveal';
 import './Timeline.css';
 
 /**
- * Vertical timeline. `items` = [{ title, subtitle, meta, period, points, tech }]
+ * Dated list. `items` = [{ title, subtitle, meta, period, points, tech }]
  */
 export default function Timeline({ items }) {
   return (
-    <motion.div className="timeline" variants={stagger()} {...reveal}>
-      <span className="timeline__spine" aria-hidden="true" />
-      {items.map((item, i) => (
-        <motion.article className="timeline__item" key={i} variants={fadeUp}>
-          <span className="timeline__node" aria-hidden="true" />
-          <div className="timeline__card card">
-            <div className="timeline__head">
-              <div>
-                <h3 className="timeline__title">{item.title}</h3>
-                <p className="timeline__subtitle">
-                  {item.subtitle}
-                  {item.meta && <span className="timeline__meta"> · {item.meta}</span>}
-                </p>
-              </div>
-              <span className="timeline__period">{item.period}</span>
-            </div>
+    <ol className="timeline">
+      {items.map((item) => (
+        <Reveal as="li" className="timeline__item" key={`${item.title}-${item.period}`}>
+          <p className="timeline__period">{item.period}</p>
+          <div className="timeline__body">
+            <h3 className="timeline__title">{item.title}</h3>
+            <p className="timeline__subtitle">
+              {item.subtitle}
+              {item.meta && <span> · {item.meta}</span>}
+            </p>
+
             {item.points?.length > 0 && (
               <ul className="timeline__points">
-                {item.points.map((p, j) => (
-                  <li key={j}>{p}</li>
-                ))}
+                {item.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
             )}
+
             {item.tech?.length > 0 && (
-              <div className="timeline__tech">
-                {item.tech.map((t) => (
-                  <span key={t} className="tag">{t}</span>
-                ))}
-              </div>
+              <ul className="tags" aria-label="Technology">
+                {item.tech.map((t) => <li key={t} className="tag">{t}</li>)}
+              </ul>
             )}
           </div>
-        </motion.article>
+        </Reveal>
       ))}
-    </motion.div>
+    </ol>
   );
 }

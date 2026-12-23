@@ -1,0 +1,62 @@
+.skillx {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.skillx__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.skillx__grid li {
+  display: grid;
+  background: var(--bg);
+}
+
+.skillx__item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.skillx__item > svg {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+.skillx__item em {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-style: normal;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.skillx__item--link {
+  transition: background-color 160ms ease;
+}
+
+.skillx__item--link:hover {
+  background: var(--surface);
+}
+
+.skillx__item--link:hover em {
+  color: var(--blue);
+}
+
+.skillx__item--link:focus-visible {
+  outline-offset: -3px;
+}

@@ -5,50 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#0b0b12" />
+    <meta name="theme-color" content="#0b0d12" />
 
-    <!-- Performance: preload above-the-fold assets + prefetch origins -->
-    <link rel="preload" as="image" href="/logo.webp" type="image/webp" />
-    <link rel="preload" as="image" href="/profile.webp" type="image/webp" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <link rel="dns-prefetch" href="https://api.emailjs.com" />
+    <!-- Apply the saved or system theme before the first paint -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
 
-    <!-- Primary Meta Tags -->
-    <title>Saif Ali — Freelance Web Developer in Delhi | PixelCodee</title>
-    <meta name="title" content="Saif Ali — Freelance Web Developer in Delhi | PixelCodee" />
-    <meta
-      name="description"
-      content="Freelance web developer in New Delhi — WordPress, WooCommerce, and MERN stack. Business websites, e-commerce stores, and web applications. Fast delivery, fair pricing."
-    />
+    <!-- vite.config.js rewrites the next block for every route (see src/data/seo.js) -->
+    <title>Saif Ali — Freelance Web Developer | PixelCodee</title>
+    <meta name="description" content="Business websites, online stores and web apps built directly with you by Saif Ali, an independent full stack web developer. Landing pages from ₹3,999." />
+    <link rel="canonical" href="https://pixelcodee.netlify.app/" />
+    <meta property="og:url" content="https://pixelcodee.netlify.app/" />
+    <meta property="og:title" content="Saif Ali — Freelance Web Developer | PixelCodee" />
+    <meta property="og:description" content="Business websites, online stores and web apps built directly with you by Saif Ali, an independent full stack web developer. Landing pages from ₹3,999." />
+    <meta name="twitter:url" content="https://pixelcodee.netlify.app/" />
+    <meta name="twitter:title" content="Saif Ali — Freelance Web Developer | PixelCodee" />
+    <meta name="twitter:description" content="Business websites, online stores and web apps built directly with you by Saif Ali, an independent full stack web developer. Landing pages from ₹3,999." />
+
     <meta name="author" content="Saif Ali" />
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://your-domain.com/" />
-    <meta property="og:title" content="Saif Ali — Web Developer | MERN Stack & WordPress" />
-    <meta
-      property="og:description"
-      content="Web developer building production-grade MERN stack applications and WordPress e-commerce sites."
-    />
-    <meta property="og:image" content="https://your-domain.com/og-image.png" />
-
-    <!-- Twitter -->
+    <meta property="og:site_name" content="PixelCodee" />
+    <meta property="og:image" content="https://pixelcodee.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PixelCodee — Saif Ali, full stack web developer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://your-domain.com/" />
-    <meta name="twitter:title" content="Saif Ali — Web Developer | MERN Stack & WordPress" />
-    <meta
-      name="twitter:description"
-      content="Web developer building production-grade MERN stack applications and WordPress e-commerce sites."
-    />
-    <meta name="twitter:image" content="https://your-domain.com/og-image.png" />
+    <meta name="twitter:image" content="https://pixelcodee.netlify.app/og-image.png" />
 
-    <!-- Fonts -->
+    <!-- Fonts: loaded without blocking the first paint -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+    </noscript>
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -58,9 +57,9 @@
         "name": "Saif Ali",
         "url": "https://pixelcodee.netlify.app",
         "jobTitle": "Full Stack Web Developer",
-        "address": { "@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN" },
+        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
         "sameAs": [
-          "https://github.com/saifali",
+          "https://github.com/saif0120",
           "https://linkedin.com/in/saif-ali-7bb442239"
         ]
       }
@@ -70,19 +69,27 @@
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "name": "PixelCodee — Saif Ali Web Development",
-        "image": "https://pixelcodee.netlify.app/logo.png",
+        "image": "https://pixelcodee.netlify.app/og-image.png",
+        "logo": "https://pixelcodee.netlify.app/logo-mark.webp",
         "url": "https://pixelcodee.netlify.app",
         "telephone": "+91-9355653309",
         "email": "saifali0atif@gmail.com",
         "areaServed": "IN",
-        "address": { "@type": "PostalAddress", "addressLocality": "New Delhi", "addressRegion": "Delhi", "addressCountry": "IN" },
+        "address": { "@type": "PostalAddress", "addressCountry": "IN" },
         "priceRange": "₹₹",
-        "description": "Independent full stack web developer in New Delhi. Business websites, WordPress, e-commerce, landing pages, redesigns, and maintenance."
+        "description": "Independent full stack web developer. Business websites, WordPress, e-commerce, landing pages, redesigns, and maintenance."
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: system-ui, sans-serif">
+        This site needs JavaScript. You can reach Saif Ali at
+        <a href="mailto:saifali0atif@gmail.com">saifali0atif@gmail.com</a> or on
+        <a href="https://wa.me/919355653309">WhatsApp</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -6,7 +6,7 @@ const LINES = [
   { t: 'const developer = {', c: 'plain' },
   { t: '  name: "Saif Ali",', c: 'str' },
   { t: '  role: "Full Stack Web Developer",', c: 'str' },
-  { t: '  location: "New Delhi, India",', c: 'str' },
+  { t: '  location: "India",', c: 'str' },
   { t: '  stack: ["React", "Node.js", "MongoDB", "WordPress"],', c: 'arr' },
   { t: '  available: true,', c: 'bool' },
   { t: '};', c: 'plain' },

@@ -1,74 +1,74 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-
+import { LazyMotion, MotionConfig, m } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import AnimatedBackground from './components/AnimatedBackground';
-import CustomCursor from './components/CustomCursor';
 import ScrollToTop from './components/ScrollToTop';
-import ScrollProgress from './components/ScrollProgress';
-import SmoothScroll from './components/SmoothScroll';
 import WhatsAppButton from './components/WhatsAppButton';
-import Loader from './components/Loader';
-import { pageTransition } from './animations/variants';
-
+import SmoothScroll from './components/SmoothScroll';
+// Home stays eager: it is the usual landing page
 import Home from './pages/Home';
+
 const ForClients = lazy(() => import('./pages/ForClients'));
 const ForRecruiters = lazy(() => import('./pages/ForRecruiters'));
 const Projects = lazy(() => import('./pages/Projects'));
+const CaseStudy = lazy(() => import('./pages/CaseStudy'));
 const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
 const Resources = lazy(() => import('./pages/Resources'));
+const Contact = lazy(() => import('./pages/Contact'));
 const Legal = lazy(() => import('./pages/Legal'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-const Page = ({ children }) => (
-  <motion.main id="main-content" initial={pageTransition.initial} animate={pageTransition.animate} exit={pageTransition.exit}>
-    {children}
-  </motion.main>
-);
+const loadMotion = () => import('./motion/features').then((mod) => mod.default);
 
 function AnimatedRoutes() {
   const location = useLocation();
+  // The first page appears at once; only later navigations fade in.
+  const landing = useRef(location.pathname);
+  const navigated = useRef(false);
+  if (location.pathname !== landing.current) navigated.current = true;
+
   return (
-    <AnimatePresence mode="wait">
-      <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Page><Home /></Page>} />
-          <Route path="/for-clients" element={<Page><ForClients /></Page>} />
-          <Route path="/for-recruiters" element={<Page><ForRecruiters /></Page>} />
-          <Route path="/services" element={<Page><ForClients /></Page>} />
-          <Route path="/projects" element={<Page><Projects /></Page>} />
-          <Route path="/about" element={<Page><About /></Page>} />
-          <Route path="/resources" element={<Page><Resources /></Page>} />
-          <Route path="/contact" element={<Page><Contact /></Page>} />
-          <Route path="/legal/:slug" element={<Page><Legal /></Page>} />
-          <Route path="*" element={<Page><NotFound /></Page>} />
+    <m.main
+      id="main-content"
+      tabIndex={-1}
+      key={location.pathname}
+      initial={navigated.current ? { opacity: 0, y: 10 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
+    >
+      <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/for-clients" element={<ForClients />} />
+          <Route path="/services" element={<ForClients />} />
+          <Route path="/for-recruiters" element={<ForRecruiters />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<CaseStudy />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/legal/:slug" element={<Legal />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-    </AnimatePresence>
+    </m.main>
   );
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1600);
-    return () => clearTimeout(t);
-  }, []);
   return (
-    <SmoothScroll>
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
-      <ScrollProgress />
-      <AnimatedBackground />
-      <CustomCursor />
-      <ScrollToTop />
-      <Navbar />
-      <AnimatedRoutes />
-      <Footer />
-      <WhatsAppButton />
-    </SmoothScroll>
+    <LazyMotion features={loadMotion} strict>
+      <MotionConfig reducedMotion="user">
+        <SmoothScroll>
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          <ScrollToTop />
+          <Navbar />
+          <AnimatedRoutes />
+          <Footer />
+          <WhatsAppButton />
+        </SmoothScroll>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

@@ -1,136 +1,143 @@
-import { motion } from 'framer-motion';
-import { FiDownload, FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiCheck } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
+import { FiDownload, FiGithub, FiLinkedin, FiMail, FiArrowRight, FiExternalLink } from 'react-icons/fi';
 import SectionTitle from '../components/SectionTitle';
 import Timeline from '../components/Timeline';
-import Button from '../components/Button';
+import SectionNav from '../components/SectionNav';
+import SkillExplorer from '../components/SkillExplorer';
+import Reveal from '../components/Reveal';
+import { isPrivate, privacyLabel } from '../utils/projects';
 import { useSEO } from '../hooks/useSEO';
 import { useJsonLd, breadcrumb } from '../hooks/useJsonLd';
-import { skillIcons } from '../utils/icons';
-import { skills } from '../data/skills';
+import { seo } from '../data/seo';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { projects } from '../data/projects';
 import { site, currentLearning } from '../data/site';
-import { fadeUp, stagger, reveal } from '../animations/variants';
 import './ForRecruiters.css';
 
+const sections = [
+  { id: 'summary', label: 'Summary' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Projects' },
+  { id: 'learning', label: 'Learning' },
+  { id: 'education', label: 'Education' },
+];
+
+const crumbs = breadcrumb([
+  { name: 'Home', path: '/' },
+  { name: 'For Hiring Managers', path: '/for-recruiters' },
+]);
+
 export default function ForRecruiters() {
-  useSEO({
-    title: 'For Hiring Managers — Saif Ali, Web Developer',
-    description: 'Professional summary, technical skills, experience, projects, and resume for Saif Ali — full stack web developer (React, Node.js, MongoDB, WordPress) based in New Delhi.',
-    path: '/for-recruiters',
-  });
-  useJsonLd('bc-recruiters', breadcrumb([
-    { name: 'Home', path: '/' },
-    { name: 'For Hiring Managers', path: '/for-recruiters' },
-  ]));
+  useSEO(seo['/for-recruiters']);
+  useJsonLd('bc-recruiters', crumbs);
 
   return (
-    <div className="recruiter page container">
-      <SectionTitle
-        eyebrow="For Hiring Managers"
-        title="A developer who ships, communicates, and keeps learning."
-        lead="Everything you need to evaluate me — skills, experience, projects, and resume — in one place."
-      />
+    <div className="recruiter page">
+      <div className="container">
+        <SectionTitle
+          eyebrow="For hiring managers"
+          title="A developer who ships, communicates and keeps learning"
+          lead="Everything you need to evaluate me in one place: skills, experience, projects and resume."
+        >
+          <a className="btn btn--primary" href={site.resumeUrl} target="_blank" rel="noreferrer">
+            <FiDownload aria-hidden="true" /> Download resume
+          </a>
+          <a className="btn btn--secondary" href={site.github} target="_blank" rel="noreferrer">
+            <FiGithub aria-hidden="true" /> GitHub
+          </a>
+          <a className="btn btn--secondary" href={site.linkedin} target="_blank" rel="noreferrer">
+            <FiLinkedin aria-hidden="true" /> LinkedIn
+          </a>
+          <a className="btn btn--secondary" href={`mailto:${site.email}`}>
+            <FiMail aria-hidden="true" /> Email
+          </a>
+        </SectionTitle>
+      </div>
 
-      {/* Quick actions */}
-      <motion.div className="recruiter__actions" variants={stagger(0.06)} initial="hidden" animate="show">
-        <motion.a variants={fadeUp} className="btn btn--primary" href={site.resumeUrl} target="_blank" rel="noreferrer" data-cursor="hover">
-          <span className="btn__label">Download Resume <FiDownload /></span>
-        </motion.a>
-        <motion.a variants={fadeUp} className="btn btn--ghost" href={site.github} target="_blank" rel="noreferrer" data-cursor="hover">
-          <span className="btn__label">GitHub <FiGithub /></span>
-        </motion.a>
-        <motion.a variants={fadeUp} className="btn btn--ghost" href={site.linkedin} target="_blank" rel="noreferrer" data-cursor="hover">
-          <span className="btn__label">LinkedIn <FiLinkedin /></span>
-        </motion.a>
-        <motion.a variants={fadeUp} className="btn btn--ghost" href={`mailto:${site.email}`} data-cursor="hover">
-          <span className="btn__label">Email <FiMail /></span>
-        </motion.a>
-      </motion.div>
+      <SectionNav items={sections} />
 
-      {/* Professional summary */}
-      <section className="recruiter__block">
-        <h3 className="recruiter__h">Professional Summary</h3>
-        <p className="recruiter__para">
-          I'm a full stack web developer based in New Delhi with hands-on experience building and deploying
-          production websites and MERN-stack applications. I work confidently across React, Node.js, Express,
+      <section className="section container recruiter__summary" id="summary" aria-labelledby="summary-h">
+        <h2 className="h2" id="summary-h">Summary</h2>
+        <p>
+          I’m a full stack web developer with hands-on experience building and deploying
+          production websites and MERN-stack applications. I work across React, Node.js, Express
           and MongoDB on the application side, and WordPress/WooCommerce for content and e-commerce sites.
-          I care about responsive design, clean code, and clear communication — and I'm currently pursuing my BCA (2026).
+          I care about responsive design, clean code and clear communication, and I’ve completed my BCA examinations, with the result awaited.
         </p>
       </section>
 
-      {/* Technical skills */}
-      <section className="recruiter__block">
-        <h3 className="recruiter__h">Technical Skills</h3>
-        <motion.div className="recruiter__skills" variants={stagger(0.03)} {...reveal}>
-          {skills.map((s) => {
-            const Icon = skillIcons[s.icon];
-            return (
-              <motion.div className="skill-badge" key={s.name} variants={fadeUp}>
-                {Icon && <Icon />} <span>{s.name}</span>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+      <section className="section section--rule" id="skills" aria-labelledby="skills-h">
+        <div className="container">
+          <Reveal className="section-head">
+            <h2 className="h2" id="skills-h">Technical skills</h2>
+          </Reveal>
+          <SkillExplorer />
+        </div>
       </section>
 
-      {/* Experience */}
-      <section className="recruiter__block">
-        <h3 className="recruiter__h">Experience</h3>
+      <section className="section container" id="experience" aria-labelledby="exp-h">
+        <Reveal className="section-head">
+          <h2 className="h2" id="exp-h">Experience</h2>
+        </Reveal>
         <Timeline items={experience.map((e) => ({ title: e.role, subtitle: e.company, period: e.period, points: e.points, tech: e.tech }))} />
       </section>
 
-      {/* Projects preview */}
-      <section className="recruiter__block">
-        <h3 className="recruiter__h">Selected Projects</h3>
-        <div className="recruiter__projects">
-          {projects.map((p) => (
-            <div className="recruiter__project" key={p.id}>
-              <div>
-                <h4>{p.title}</h4>
-                <p>{p.overview}</p>
-                <div className="recruiter__ptech">{p.tech.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-              </div>
-              <div className="recruiter__plinks">
-                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" data-cursor="hover"><FiArrowUpRight /> Live</a>}
-                {p.github && <a href={p.github} target="_blank" rel="noreferrer" data-cursor="hover"><FiGithub /> Code</a>}
-              </div>
-            </div>
-          ))}
+      <section className="section section--band" id="work" aria-labelledby="work-h">
+        <div className="container">
+          <Reveal className="section-head">
+            <h2 className="h2" id="work-h">Projects</h2>
+          </Reveal>
+          <ul className="rows">
+            {projects.map((p) => (
+              <Reveal as="li" key={p.id}>
+                <h3><Link to={`/projects/${p.id}`}>{p.title}</Link></h3>
+                <p>{p.blurb}</p>
+                <ul className="tags" aria-label="Technology">
+                  {p.tech.map((t) => <li key={t} className="tag">{t}</li>)}
+                </ul>
+                <div className="rows__links">
+                  {p.demo && (
+                    <a href={p.demo} target="_blank" rel="noreferrer">
+                      Live site<span className="sr-only"> of {p.title}</span> <FiExternalLink aria-hidden="true" />
+                    </a>
+                  )}
+                  {p.github && (
+                    <a href={p.github} target="_blank" rel="noreferrer">
+                      Code<span className="sr-only"> of {p.title}</span> <FiGithub aria-hidden="true" />
+                    </a>
+                  )}
+                  {isPrivate(p) && <span>{privacyLabel(p)}</span>}
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="recruiter__more">
+            <Link className="link" to="/projects">See all case studies <FiArrowRight aria-hidden="true" /></Link>
+          </p>
         </div>
-        <Button to="/projects" variant="ghost" icon={<FiArrowUpRight />}>See full case studies</Button>
       </section>
 
-      {/* Current learning */}
-      <section className="recruiter__block">
-        <h3 className="recruiter__h">Currently Learning</h3>
-        <p className="recruiter__para">{currentLearning.intro}</p>
-        <div className="recruiter__learning">
-          {currentLearning.items.map((l) => (
-            <span key={l} className="learning-pill">{l}</span>
-          ))}
-        </div>
-        <p className="recruiter__note">These are actively being studied — I represent them as growth areas, not current professional expertise.</p>
+      <section className="section container" id="learning" aria-labelledby="learn-h">
+        <Reveal className="section-head">
+          <h2 className="h2" id="learn-h">Currently learning</h2>
+          <p className="lead">{currentLearning.intro}</p>
+        </Reveal>
+        <ul className="tags recruiter__learning">
+          {currentLearning.items.map((l) => <li key={l} className="tag">{l}</li>)}
+        </ul>
+        <p className="recruiter__note">These are being studied now. I list them as growth areas, not professional expertise.</p>
       </section>
 
-      {/* Education */}
-      <section className="recruiter__block">
-        <h3 className="recruiter__h">Education</h3>
-        <Timeline items={education.map((e) => ({ title: e.degree, subtitle: e.institute, period: e.period, points: e.achievements }))} />
-      </section>
-
-      {/* CTA */}
-      <motion.section className="recruiter__cta" variants={fadeUp} {...reveal}>
-        <h3>Want to talk about a role?</h3>
-        <p>I'm open to opportunities and can start a conversation quickly.</p>
-        <div className="recruiter__cta-actions">
-          <Button to="/contact" variant="primary" icon={<FiArrowUpRight />}>Get in touch</Button>
-          <a className="btn btn--ghost" href={site.resumeUrl} target="_blank" rel="noreferrer" data-cursor="hover">
-            <span className="btn__label">Download Resume <FiDownload /></span>
-          </a>
+      <section className="section section--rule" id="education" aria-labelledby="edu-h">
+        <div className="container">
+          <Reveal className="section-head">
+            <h2 className="h2" id="edu-h">Education</h2>
+          </Reveal>
+          <Timeline items={education.map((e) => ({ title: e.degree, subtitle: e.institute, period: e.period, points: e.achievements }))} />
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 }

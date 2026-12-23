@@ -1,24 +1,20 @@
-import { motion } from 'framer-motion';
 import { FiArrowLeft } from 'react-icons/fi';
 import Button from '../components/Button';
+import { useSEO } from '../hooks/useSEO';
 import './NotFound.css';
 
 export default function NotFound() {
+  useSEO({ title: 'Page not found | PixelCodee', description: 'This page does not exist.', noindex: true });
+
   return (
-    <div className="page container notfound">
-      <motion.div
-        className="notfound__inner"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <span className="notfound__code gradient-text">404</span>
-        <h1>This page wandered off.</h1>
-        <p>The link is broken or the page has moved. Let's get you back on track.</p>
-        <Button to="/" variant="primary" icon={<FiArrowLeft />}>
-          Back home
-        </Button>
-      </motion.div>
+    <div className="notfound page container">
+      <p className="notfound__code" aria-hidden="true">404</p>
+      <h1 className="h1">This page wandered off</h1>
+      <p className="lead">The link is broken or the page has moved.</p>
+      <div className="actions">
+        <Button to="/" icon={<FiArrowLeft />}>Back home</Button>
+        <Button to="/projects" variant="secondary">See projects</Button>
+      </div>
     </div>
   );
 }

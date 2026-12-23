@@ -1,18 +1,13 @@
-import { motion } from 'framer-motion';
-import { fadeUp, reveal } from '../animations/variants';
 import './SectionTitle.css';
 
-// Consistent page/section header: eyebrow + heading + optional lead.
-export default function SectionTitle({ eyebrow, title, lead, align = 'left' }) {
+// Page header: label, h1, lead and optional actions.
+export default function SectionTitle({ eyebrow, title, lead, children }) {
   return (
-    <motion.header
-      className={`section-title section-title--${align}`}
-      variants={fadeUp}
-      {...reveal}
-    >
-      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-      <h2 className="section-title__h">{title}</h2>
-      {lead && <p className="section-lead">{lead}</p>}
-    </motion.header>
+    <header className="page-head">
+      {eyebrow && <p className="label enter">{eyebrow}</p>}
+      <h1 className="h1 enter-move">{title}</h1>
+      {lead && <p className="lead enter" style={{ '--d': '80ms' }}>{lead}</p>}
+      {children && <div className="actions enter" style={{ '--d': '140ms' }}>{children}</div>}
+    </header>
   );
 }

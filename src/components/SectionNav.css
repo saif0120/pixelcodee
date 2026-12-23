@@ -1,0 +1,51 @@
+/* Full-width bar that sticks under the header */
+.secnav {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 60;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+
+.secnav ul {
+  position: relative;
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.secnav ul::-webkit-scrollbar {
+  display: none;
+}
+
+.secnav li {
+  flex: none;
+}
+
+.secnav a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.secnav a:hover {
+  color: var(--text);
+}
+
+.secnav a[aria-current] {
+  color: var(--text);
+  border-bottom-color: var(--pixel-ember);
+}
+
+.secnav a:focus-visible {
+  outline-offset: -3px;
+}

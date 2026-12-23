@@ -82,3 +82,13 @@
 .modal__list li::before { content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: 700; }
 .modal__techrow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 @media (max-width: 560px) { .modal__list { grid-template-columns: 1fr; } }
+
+.modal__panel { display: flex; flex-direction: column; overflow: hidden; max-height: min(88vh, 88dvh); }
+.modal__scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.modal__media { background: var(--bg); }
+.modal__media img { object-position: top center; }
+.modal__private { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
+.modal__pager { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 1rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+.modal__pager button { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 0.7rem; border-radius: 999px; color: var(--text-soft); }
+.modal__pager button:hover { color: var(--text); background: var(--surface-strong); }
+@media (max-width: 560px) { .modal { padding: 0.6rem; } }

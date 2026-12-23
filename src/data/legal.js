@@ -1,15 +1,16 @@
 // Honest, freelancer-appropriate legal content. Plain-English, India-based independent developer.
-const updated = 'August 2026';
+const updated = 'December 2026';
 
 export const legalPages = {
   privacy: {
     title: 'Privacy Policy',
     updated,
-    intro: 'This Privacy Policy explains how information is handled when you use this website or contact me for services. I am an independent web developer based in New Delhi, India.',
+    intro: 'This Privacy Policy explains how information is handled when you use this website or contact me for services. I am an independent web developer based in India.',
     sections: [
       { h: 'Information I Collect', p: 'When you submit the contact form, I collect the details you provide — such as your name, email, phone number, project type, budget range, and message. This is used only to respond to your enquiry and discuss your project.' },
       { h: 'How I Use Your Information', p: 'Your information is used solely to reply to you, prepare quotes, and deliver services you request. I do not sell, rent, or share your personal information with third parties for marketing.' },
-      { h: 'Third-Party Services', p: 'This site may use services like EmailJS (to deliver form submissions), analytics tools, and hosting providers. These services process data according to their own privacy policies.' },
+      { h: 'Third-Party Services', p: 'This website uses EmailJS to deliver contact-form messages, Netlify to host the site and Google Fonts to load typefaces. These services process data according to their own privacy policies.' },
+      { h: 'Browser Storage', p: 'The site does not set advertising or tracking cookies. Your browser stores your light or dark theme choice, and briefly notes when you last sent the contact form to limit repeat submissions.' },
       { h: 'Data Retention', p: 'I keep enquiry details only as long as needed to respond and, where relevant, to deliver a project. You can request deletion of your data at any time.' },
       { h: 'Your Rights', p: 'You may request access to, correction of, or deletion of your personal data by emailing me at saifali0atif@gmail.com.' },
       { h: 'Contact', p: 'For any privacy questions, contact saifali0atif@gmail.com.' },
@@ -18,7 +19,7 @@ export const legalPages = {
   terms: {
     title: 'Terms & Conditions',
     updated,
-    intro: 'These Terms govern the use of this website and any web development services provided by Saif Ali (independent developer, New Delhi, India).',
+    intro: 'These Terms govern the use of this website and any web development services provided by Saif Ali (independent developer, India).',
     sections: [
       { h: 'Services', p: 'I provide web development services including website design, development, WordPress sites, redesigns, maintenance, deployment, and related work as agreed per project.' },
       { h: 'Quotes & Scope', p: 'All prices shown on this website are starting points, not fixed quotes. Final pricing is confirmed in a written quote based on your specific requirements, functionality, and timeline before any work begins.' },
@@ -58,7 +59,7 @@ export const legalPages = {
     sections: [
       { h: 'Professional Positioning', p: 'I am an independent full stack web developer. I represent my skills and experience honestly and do not claim to be an agency or enterprise company.' },
       { h: 'Current Learning', p: 'Technologies listed under "Currently Learning" are being actively studied and are not represented as professional expertise. I only take on paid work in areas I can confidently deliver.' },
-      { h: 'Pricing', p: 'All prices are starting points and launch offers, subject to change. Final quotes depend on project scope, functionality, and timeline.' },
+      { h: 'Pricing', p: 'All prices shown are starting points, not fixed quotes, and may change. Final quotes depend on project scope, functionality, and timeline.' },
       { h: 'External Links', p: 'This site may link to external websites. I am not responsible for the content or practices of third-party sites.' },
       { h: 'No Guarantees', p: 'While I follow current best practices for performance and SEO, specific outcomes (such as search rankings) depend on many external factors and cannot be guaranteed.' },
     ],

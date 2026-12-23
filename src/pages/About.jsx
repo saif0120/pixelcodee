@@ -1,123 +1,124 @@
-import { motion } from 'framer-motion';
-import { FiMessageCircle, FiZap, FiTool, FiArrowUpRight } from 'react-icons/fi';
 import SectionTitle from '../components/SectionTitle';
 import Timeline from '../components/Timeline';
-import Button from '../components/Button';
 import Picture from '../components/Picture';
-import { skillIcons } from '../utils/icons';
-import { skills } from '../data/skills';
+import SectionNav from '../components/SectionNav';
+import SkillExplorer from '../components/SkillExplorer';
+import Reveal from '../components/Reveal';
 import { experience } from '../data/experience';
 import { education } from '../data/education';
 import { certificates } from '../data/certificates';
 import { site } from '../data/site';
 import { useSEO } from '../hooks/useSEO';
-import { fadeUp, stagger, reveal } from '../animations/variants';
+import { useJsonLd, breadcrumb } from '../hooks/useJsonLd';
+import { seo } from '../data/seo';
 import './About.css';
 
 const whyMe = [
-  { icon: <FiMessageCircle />, title: 'Direct Communication', text: 'You talk to me directly — no middleman, no project managers, no delays.' },
-  { icon: <FiZap />, title: 'Fast Turnaround', text: 'Most projects delivered in 2–4 weeks. Landing pages in under a week.' },
-  { icon: <FiTool />, title: 'Post-Launch Support', text: "I don't disappear after delivery. 30 days free support with every project." },
+  { title: 'Direct communication', text: 'You talk to me directly — no middleman, no project managers.' },
+  { title: 'Clear timelines', text: 'Typical projects may take 1–3 weeks, depending on scope, features and content readiness. The final timeline is confirmed before work begins.' },
+  { title: 'Post-launch support', text: "I don't disappear after delivery. I provide support after your website goes live for fixes and questions." },
 ];
 
+const sections = [
+  { id: 'intro', label: 'Intro' },
+  { id: 'why', label: 'How I work' },
+  { id: 'stack', label: 'Tech stack' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'certifications', label: 'Certifications' },
+];
+
+const crumbs = breadcrumb([
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+]);
+
 export default function About() {
-  useSEO({ title: 'About — Saif Ali, Web Developer', description: 'About Saif Ali — an independent full stack web developer based in New Delhi, pursuing BCA (2026). Passionate developer, continuous learner, problem solver.', path: '/about' });
+  useSEO(seo['/about']);
+  useJsonLd('bc-about', crumbs);
+
   return (
-    <div className="about page container">
-      <SectionTitle
-        eyebrow="About"
-        title="A developer who cares about your business."
-        lead="I don't just write code — I build websites that bring in customers."
-      />
+    <div className="about page">
+      <div className="container">
+        <SectionTitle
+          eyebrow="About"
+          title="A developer who cares about your business"
+          lead="I build websites with a job to do: explain what you offer and make it easy to get in touch."
+        />
+      </div>
 
-      {/* Intro */}
-      <motion.div className="about__grid" variants={fadeUp} {...reveal}>
-        <div className="about__intro">
-          <div className="about__photo-wrap">
-            <Picture src="/profile.jpg" webp="/profile.webp" alt={`${site.name}, web developer`} className="about__photo" width="180" height="180" />
-          </div>
-          <div>
-            <p className="about__para">
-              I'm Saif Ali, a web developer based in New Delhi. I've built production websites for restaurants, e-commerce brands, and service businesses across India.
-            </p>
-            <p className="about__para">
-              Unlike agencies that take months and charge lakhs, I deliver fast, communicate clearly, and make sure your site works on every device, loads quickly, and shows up on Google.
-            </p>
-          </div>
+      <SectionNav items={sections} />
+
+      <section className="section container about__intro" id="intro" aria-labelledby="intro-h">
+        <div className="about__photo">
+          <Picture src="/profile.jpg" webp="/profile.webp" alt={`${site.name}, web developer`} width="583" height="800" loading="eager" />
         </div>
-      </motion.div>
-
-      {/* Why Work With Me */}
-      <section className="about__block">
-        <h3 className="about__h">Why Work With Me</h3>
-        <motion.div className="about__values" variants={stagger()} {...reveal}>
-          {whyMe.map((v) => (
-            <motion.div className="value-card card" key={v.title} variants={fadeUp}>
-              <span className="value-card__icon">{v.icon}</span>
-              <h4>{v.title}</h4>
-              <p>{v.text}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="about__text">
+          <h2 className="h2" id="intro-h">I’m Saif Ali, a web developer.</h2>
+          <p>I’ve built production websites for restaurants, e-commerce brands, and service businesses across India.</p>
+          <p>I work with you directly, communicate clearly, and build your site to work on every device, load quickly, and follow SEO basics so search engines can read it.</p>
+        </div>
       </section>
 
-      {/* Tech Stack */}
-      <section className="about__block">
-        <h3 className="about__h">Tech Stack</h3>
-        <motion.div className="about__skills" variants={stagger(0.03)} {...reveal}>
-          {skills.map((s) => {
-            const Icon = skillIcons[s.icon];
-            return (
-              <motion.div className="skill-badge" key={s.name} variants={fadeUp}>
-                {Icon && <Icon />}
-                <span>{s.name}</span>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+      <section className="section section--band" id="why" aria-labelledby="why-h">
+        <div className="container">
+          <Reveal className="section-head">
+            <p className="label">How I work</p>
+            <h2 className="h2" id="why-h">What working together looks like</h2>
+          </Reveal>
+          <ul className="about__values">
+            {whyMe.map((v, i) => (
+              <Reveal as="li" key={v.title} delay={i * 70}>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* Experience */}
-      <section className="about__block">
-        <h3 className="about__h">Experience</h3>
-        <Timeline items={experience.map((e) => ({
-          title: e.role,
-          subtitle: e.company,
-          period: e.period,
-          points: e.points,
-          tech: e.tech,
-        }))} />
+      <section className="section container" id="stack" aria-labelledby="stack-h">
+        <Reveal className="section-head">
+          <p className="label">Tech stack</p>
+          <h2 className="h2" id="stack-h">Tools I use</h2>
+        </Reveal>
+        <SkillExplorer />
       </section>
 
-      {/* Education */}
-      <section className="about__block">
-        <h3 className="about__h">Education</h3>
-        <Timeline items={education.map((e) => ({
-          title: e.degree,
-          subtitle: e.institute,
-          period: e.period,
-          points: e.achievements,
-        }))} />
+      <section className="section section--rule" id="experience" aria-labelledby="exp-h">
+        <div className="container">
+          <Reveal className="section-head">
+            <p className="label">Experience</p>
+            <h2 className="h2" id="exp-h">Where I’ve worked</h2>
+          </Reveal>
+          <Timeline items={experience.map((e) => ({ title: e.role, subtitle: e.company, period: e.period, points: e.points, tech: e.tech }))} />
+        </div>
       </section>
 
-      {/* Certificates */}
-      <section className="about__block">
-        <h3 className="about__h">Certifications</h3>
-        <motion.div className="about__certs" variants={stagger()} {...reveal}>
-          {certificates.map((c) => (
-            <motion.div className="cert-card card" key={c.title} variants={fadeUp}>
-              <h4>{c.title}</h4>
-              <span>{c.issuer} · {c.year}</span>
-            </motion.div>
-          ))}
-        </motion.div>
+      <section className="section container" id="education" aria-labelledby="edu-h">
+        <Reveal className="section-head">
+          <p className="label">Education</p>
+          <h2 className="h2" id="edu-h">Education</h2>
+        </Reveal>
+        <Timeline items={education.map((e) => ({ title: e.degree, subtitle: e.institute, period: e.period, points: e.achievements }))} />
       </section>
 
-      {/* CTA */}
-      <motion.section className="about__cta" variants={fadeUp} {...reveal}>
-        <h3>Interested in working together?</h3>
-        <Button to="/contact" variant="primary" icon={<FiArrowUpRight />}>Get a free quote</Button>
-      </motion.section>
+      <section className="section section--rule" id="certifications" aria-labelledby="cert-h">
+        <div className="container">
+          <Reveal className="section-head">
+            <p className="label">Certifications</p>
+            <h2 className="h2" id="cert-h">Certifications</h2>
+          </Reveal>
+          <ul className="about__certs">
+            {certificates.map((c) => (
+              <Reveal as="li" key={c.title}>
+                <h3>{c.title}</h3>
+                <p>{c.issuer} · {c.year}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

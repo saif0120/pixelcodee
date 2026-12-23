@@ -1,13 +1,11 @@
-.section-title {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-bottom: var(--space-lg);
+.page-head {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  max-width: 52rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
 }
-.section-title--center {
-  align-items: center;
-  text-align: center;
-}
-.section-title__h {
-  font-size: var(--step-3);
+
+.page-head .actions {
+  margin-top: 0.5rem;
 }

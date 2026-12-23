@@ -1,103 +1,115 @@
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
-}
-.project-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow);
-}
-.project-card__media {
+.work {
   position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: none;
-  padding: 0;
-  background: var(--bg-elev);
-}
-.project-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-.project-card:hover .project-card__media img {
-  transform: scale(1.06);
-}
-.project-card__badge {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-.project-card__view {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.9rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-}
-.project-card:hover .project-card__view {
-  opacity: 1;
-  transform: translateY(0);
-}
-.project-card__body {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 1.5rem;
+  height: 100%;
+  padding: 0.6rem 0.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  transition:
+    border-color 200ms ease,
+    transform 240ms var(--ease);
 }
-.project-card__title { font-size: var(--step-1); }
-.project-card__blurb { color: var(--text-soft); font-size: 0.95rem; }
-.project-card__tech {
+
+.work__shot {
+  border-radius: var(--r-sm);
+}
+
+.work__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1.15rem 0.65rem 1.1rem;
+}
+
+.work__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ember);
+}
+
+.work__title {
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
+}
+
+.work__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+}
+
+.work__title a:focus-visible {
+  outline: none;
+}
+
+.work:has(.work__title a:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.work__blurb {
+  color: var(--text-soft);
+  font-size: 0.97rem;
+}
+
+.work__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-.project-card__links {
-  display: flex;
-  gap: 1.1rem;
-  margin-top: 0.8rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
+
+.work__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: auto;
+  color: var(--blue);
 }
-.project-card__links a,
-.project-card__links button {
+
+.work__more svg {
+  transition: transform 220ms var(--ease);
+}
+
+.work__links a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.88rem;
-  font-weight: 500;
+  min-height: 32px;
   color: var(--text-soft);
-  transition: color 0.2s var(--ease);
 }
-.project-card__links a:hover,
-.project-card__links button:hover {
-  color: var(--accent-2);
+
+.work__links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .work:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+  }
+  .work:hover .work__shot img {
+    transform: scale(1.025);
+  }
+  .work:hover .work__more svg {
+    transform: translateX(4px);
+  }
 }

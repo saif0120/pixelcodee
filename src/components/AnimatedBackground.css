@@ -15,4 +15,5 @@
 [data-theme='light'] .blob--3 { opacity: 0.18; }
 [data-theme='light'] .bg-cursor-glow { background: radial-gradient(circle, color-mix(in srgb, var(--accent-1) 12%, transparent), transparent 65%); }
 @media (prefers-reduced-motion: reduce) { .blob, .bg-beam, .bg-grid { animation: none; } .bg-cursor-glow { display: none; } }
-@media (max-width: 640px) { .bg-cursor-glow, .bg-beam { display: none; } }
+@media (max-width: 640px) { .bg-cursor-glow, .bg-beam { display: none; } .blob, .bg-grid { animation: none; } }
+@media (hover: none) { .bg-cursor-glow { display: none; } }

@@ -1,58 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa6';
-import { FiCheck } from 'react-icons/fi';
+import Reveal from './Reveal';
 import './ChatMockup.css';
 
+// An illustration of an enquiry, labelled as an example. Not a real client conversation.
 const SCRIPT = [
-  { from: 'them', text: 'Hi Saif! I run a small restaurant. I need a website with online menu and WhatsApp ordering.', delay: 600 },
-  { from: 'me', text: 'Hi! Happy to help 👋 I can build that — responsive site, digital menu, and a WhatsApp order button. Ready in about a week.', delay: 1400 },
-  { from: 'them', text: 'That sounds perfect. How much would it cost?', delay: 1300 },
-  { from: 'me', text: 'For that scope, launch offer is ₹8,999. Fixed quote, no surprises. Want me to start?', delay: 1500 },
-  { from: 'them', text: 'Yes, let\'s do it! 🚀', delay: 1100 },
-  { from: 'me', text: 'Awesome! Here\'s your live site 👇', delay: 1500, link: true },
+  { from: 'them', text: 'Hi Saif! I run a small restaurant. I need a website with an online menu and WhatsApp ordering.' },
+  { from: 'me', text: 'Hi! Happy to help. I can build that: a responsive site, a digital menu and a WhatsApp order button.' },
+  { from: 'them', text: 'That sounds perfect. How much would it cost?' },
+  { from: 'me', text: 'Website packages start from ₹3,999. Pricing depends on your requirements and features.' },
+  { from: 'them', text: 'Great, let’s talk.' },
+  { from: 'me', text: 'Send me your menu and a few photos. I’ll share a written quote and timeline before any work begins.' },
 ];
 
-function TypingDots() {
-  return <div className="chat__bubble chat__bubble--them chat__typing"><span /><span /><span /></div>;
-}
-
 export default function ChatMockup() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-120px' });
-  const reduce = useReducedMotion();
-  const [shown, setShown] = useState(0);
-  const [typing, setTyping] = useState(false);
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) { setShown(SCRIPT.length); return; }
-    if (shown >= SCRIPT.length) return;
-    const next = SCRIPT[shown];
-    setTyping(true);
-    const t1 = setTimeout(() => { setTyping(false); setShown((s) => s + 1); }, next.delay);
-    return () => clearTimeout(t1);
-  }, [inView, shown, reduce]);
   return (
-    <div className="chat" ref={ref}>
-      <div className="chat__phone">
-        <div className="chat__header">
-          <span className="chat__avatar"><FaWhatsapp /></span>
-          <div className="chat__meta"><strong>Saif Ali</strong><span>online</span></div>
-        </div>
-        <div className="chat__body">
-          <AnimatePresence>
-            {SCRIPT.slice(0, shown).map((m, i) => (
-              <motion.div key={i} className={`chat__bubble chat__bubble--${m.from}`}
-                initial={{ opacity: 0, y: 12, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-                {m.link ? (<>Awesome! Here's your live site 👇<span className="chat__link">www.your-restaurant.com</span></>) : m.text}
-                <span className="chat__time">{m.from === 'me' && <FiCheck className="chat__tick" />}now</span>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-          {typing && shown < SCRIPT.length && SCRIPT[shown].from === 'them' && <TypingDots />}
-        </div>
+    <figure className="chat">
+      <div className="chat__header">
+        <span className="chat__avatar"><FaWhatsapp aria-hidden="true" /></span>
+        <strong>Saif Ali</strong>
+        <figcaption>Example conversation</figcaption>
       </div>
-    </div>
+      <ul className="chat__body">
+        {SCRIPT.map((m, i) => (
+          <Reveal as="li" key={m.text} delay={i * 110} className={`chat__bubble chat__bubble--${m.from}`}>
+            <span className="sr-only">{m.from === 'me' ? 'Saif: ' : 'Client: '}</span>
+            {m.text}
+          </Reveal>
+        ))}
+      </ul>
+    </figure>
   );
 }
